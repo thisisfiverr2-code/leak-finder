@@ -43,16 +43,18 @@ export default function ResultsPage() {
   return (
     <main className="min-h-screen bg-white pb-16">
       <header className="lf-header border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
-          <Link href="/" className="flex items-center gap-2">
+        <div className="mx-auto grid max-w-4xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3">
+          <Link href="/" className="flex items-center gap-2 justify-self-start">
             <Logo className="h-10 w-10" />
             <span className="leading-tight">
               <span className="block font-bold text-slate-900">{APP_NAME}</span>
               <span className="block text-[10px] font-semibold tracking-widest text-slate-500">{LOGO_TAGLINE}</span>
             </span>
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center">
             <ThemeToggle />
+          </div>
+          <div className="flex items-center justify-end">
             <Link href="/audit" className="min-h-[44px] rounded-full bg-green-700 px-4 py-2 text-sm font-semibold text-white">Run another audit</Link>
           </div>
         </div>

@@ -20,7 +20,7 @@ export const EXPERT = {
   name: "Momodu Daniel",
   shortName: "Daniel",
   role: "Client Acquisition Expert for Executive Coaches",
-  WEBSITE: "https://femidaniel.com",
+  WEBSITE: "https://danielfemi.com",
   LINKEDIN_URL: "https://www.linkedin.com/in/momodu-daniel-40298b326/",
   EMAIL: "danielisagod001@gmail.com",
   CALENDLY_URL: "https://calendly.com/danielisagod/30min",

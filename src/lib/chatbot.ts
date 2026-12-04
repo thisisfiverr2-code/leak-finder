@@ -39,7 +39,7 @@ function contactActions(): ChatAction[] {
   return [
     { label: "Book a call", href: EXPERT.CALENDLY_URL, external: true },
     { label: "Email Daniel", href: `mailto:${EXPERT.EMAIL}` },
-    { label: "Visit femidaniel.com", href: EXPERT.WEBSITE, external: true },
+    { label: "Visit danielfemi.com", href: EXPERT.WEBSITE, external: true },
   ];
 }
 

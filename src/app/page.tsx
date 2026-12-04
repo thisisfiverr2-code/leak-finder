@@ -325,20 +325,22 @@ export default function Home() {
       <div className="lf-hero-band">
       {/* Header, real logo, nav from Daniel's design */}
       <header className="border-b border-stone-200/70 bg-[#f7f5ee]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-3">
+        <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3">
+          <Link href="/" className="flex items-center gap-3 justify-self-start">
             <Logo className="h-12 w-12" />
             <span className="leading-tight">
               <span className="block text-lg font-bold text-[#0a0a0a]">{APP_NAME}</span>
               <span className="block text-[11px] font-semibold tracking-widest text-stone-500">{LOGO_TAGLINE}</span>
             </span>
           </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-stone-700 sm:flex" aria-label="Main">
-            <a href="#how" className="hover:text-[#0e7a3d]">How It Works</a>
-            <a href="#features" className="hover:text-[#0e7a3d]">Features</a>
-          </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center gap-6">
+            <nav className="hidden items-center gap-6 text-sm font-medium text-stone-700 sm:flex" aria-label="Main">
+              <a href="#how" className="hover:text-[#0e7a3d]">How It Works</a>
+              <a href="#features" className="hover:text-[#0e7a3d]">Features</a>
+            </nav>
             <ThemeToggle />
+          </div>
+          <div className="flex items-center justify-end">
             <a href="#start-audit" className="min-h-[44px] rounded-full bg-[#0e7a3d] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0a5c2e]">
               Find My Revenue Leaks →
             </a>
@@ -365,9 +367,6 @@ export default function Home() {
                 <span aria-hidden="true">▶</span> See How It Works
               </a>
             </div>
-            <p className="mt-4 text-sm text-stone-500">
-              Takes under a minute. No login. No screenshot needed, just paste your LinkedIn URL. Your email comes last, so you can see your results.
-            </p>
           </div>
           <DashboardMockup />
         </div>
@@ -404,24 +403,24 @@ export default function Home() {
           </p>
           <span className="mx-auto mt-8 block h-px w-16 bg-[#d4a017]" aria-hidden="true" />
 
-          {/* The audit form, visible by default, right here in the luxury section */}
-          <div className="mx-auto mt-10 max-w-xl rounded-3xl border border-[#d4a017]/30 bg-black/30 p-6 text-left shadow-2xl sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#e9c15a]">Start your free audit</p>
-            <h2 className="mt-2 text-2xl font-bold text-[#f5f1e8]">Your name and website</h2>
-            <p className="mt-2 text-sm leading-relaxed text-stone-300">
+          {/* The audit form, a clean light card on the dark band, visible by default */}
+          <div className="mx-auto mt-10 max-w-xl rounded-3xl bg-[#fdfcf7] p-6 text-left shadow-2xl sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#0e7a3d]">Start your free audit</p>
+            <h2 className="mt-2 text-2xl font-bold text-[#0a0a0a]">Your name and website</h2>
+            <p className="mt-2 text-sm leading-relaxed text-stone-600">
               Add your name first, then your website. That is where warm traffic lands. No email yet, that comes last.
             </p>
-            <label className="mt-6 block text-sm font-semibold text-[#f5f1e8]">
+            <label className="mt-6 block text-sm font-semibold text-[#0a0a0a]">
               Your name
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Sarah Johnson"
                 autoComplete="name"
-                className="mt-1 min-h-[52px] w-full rounded-xl border border-white/20 bg-white/[0.06] px-4 py-3 text-base font-normal text-[#f5f1e8] placeholder:text-stone-400 focus:border-[#d4a017] focus:outline-none"
+                className="mt-1 min-h-[52px] w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base font-normal text-[#0a0a0a] placeholder:text-stone-400 focus:border-[#0e7a3d] focus:outline-none focus:ring-2 focus:ring-[#0e7a3d]/20"
               />
             </label>
-            <label className="mt-4 block text-sm font-semibold text-[#f5f1e8]">
+            <label className="mt-4 block text-sm font-semibold text-[#0a0a0a]">
               Your website
               <input
                 value={websiteUrl}
@@ -432,10 +431,10 @@ export default function Home() {
                 }}
                 placeholder="https://yourwebsite.com"
                 inputMode="url"
-                className={`mt-1 min-h-[52px] w-full rounded-xl border px-4 py-3 text-base font-normal placeholder:text-stone-400 focus:border-[#d4a017] focus:outline-none ${
+                className={`mt-1 min-h-[52px] w-full rounded-xl border px-4 py-3 text-base font-normal placeholder:text-stone-400 focus:border-[#0e7a3d] focus:outline-none focus:ring-2 focus:ring-[#0e7a3d]/20 ${
                   websiteStatus === "dont-have"
-                    ? "cursor-not-allowed border-white/10 bg-white/[0.03] text-stone-500"
-                    : "border-white/20 bg-white/[0.06] text-[#f5f1e8]"
+                    ? "cursor-not-allowed border-stone-200 bg-stone-100 text-stone-400"
+                    : "border-stone-300 bg-white text-[#0a0a0a]"
                 }`}
               />
             </label>
@@ -443,7 +442,7 @@ export default function Home() {
               type="button"
               onClick={() => setWebsiteStatus(websiteStatus === "dont-have" ? "link" : "dont-have")}
               className={`mt-3 min-h-[44px] rounded-full px-4 py-2 text-sm font-semibold ${
-                websiteStatus === "dont-have" ? "bg-[#d4a017] text-[#0a0a0a]" : "bg-white/10 text-stone-200 hover:bg-white/15"
+                websiteStatus === "dont-have" ? "bg-[#0e7a3d] text-white" : "bg-stone-100 text-stone-700 hover:bg-stone-200"
               }`}
             >
               {websiteStatus === "dont-have" ? "✓ I don’t have a website" : "I don’t have a website"}
@@ -452,14 +451,14 @@ export default function Home() {
               type="button"
               onClick={startAudit}
               disabled={!canStart}
-              className="mt-5 min-h-[56px] w-full rounded-full bg-[#d4a017] px-6 py-3 text-lg font-semibold text-[#0a0a0a] hover:bg-[#e9c15a] disabled:opacity-40"
+              className="mt-5 min-h-[56px] w-full rounded-full bg-[#0e7a3d] px-6 py-3 text-lg font-semibold text-white hover:bg-[#0a5c2e] disabled:opacity-40"
             >
               Start my audit →
             </button>
             {!canStart ? (
-              <p className="mt-3 text-center text-sm text-[#e9c15a]">Add your name, and your website, or tap “I don’t have a website”.</p>
+              <p className="mt-3 text-center text-sm font-medium text-[#0e7a3d]">Add your name, and your website, or tap “I don’t have a website”.</p>
             ) : (
-              <p className="mt-3 text-center text-xs text-stone-400">Next, pick the social accounts you use for business. Your email comes last.</p>
+              <p className="mt-3 text-center text-xs text-stone-500">Next, pick the social accounts you use for business. Your email comes last.</p>
             )}
           </div>
 
@@ -539,7 +538,7 @@ export default function Home() {
           <div className="relative z-10 max-w-xl">
             <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">Every Missed Opportunity Has a Cost.</h2>
             <p className="mt-3 text-lg leading-relaxed text-stone-200">
-              Find the gaps in your business before they cost you another opportunity.
+              Find the gaps before they cost you another opportunity.
             </p>
             <a href="#start-audit" className="mt-6 inline-block min-h-[56px] rounded-full bg-[#0e7a3d] px-8 py-3.5 text-lg font-semibold text-white hover:bg-[#22c55e]">
               Find My Revenue Leaks →
@@ -562,23 +561,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Small footer line, Daniel's real links */}
+      {/* Small footer line, Daniel's real links, kept short */}
       <footer className="bg-[#f7f5ee] pb-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 text-center sm:flex-row sm:justify-between sm:text-left">
-          <div>
-            <p className="font-bold text-[#0a0a0a]">
-              {APP_NAME} <span className="font-semibold text-stone-500">, {LOGO_TAGLINE}</span>
-            </p>
-            <p className="mt-1 text-xs text-stone-500">
-              Built for executive coaches by {EXPERT.name}. Your details are saved so {EXPERT.name} can follow up, see the audit page for details.
-            </p>
-          </div>
+          <p className="font-bold text-[#0a0a0a]">
+            {APP_NAME} <span className="font-semibold text-stone-500">, {LOGO_TAGLINE}</span>
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-semibold">
             <a href={EXPERT.WEBSITE} target="_blank" rel="noopener noreferrer" className="text-[#0e7a3d] hover:underline">
-              femidaniel.com
+              danielfemi.com
             </a>
             <a href={`mailto:${EXPERT.EMAIL}`} className="text-stone-600 hover:text-[#0e7a3d]">
-              {EXPERT.EMAIL}
+              Email
             </a>
             <a href={EXPERT.LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-stone-600 hover:text-[#0e7a3d]">
               LinkedIn

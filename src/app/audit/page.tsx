@@ -556,15 +556,15 @@ export default function AuditPage() {
   return (
     <main className="min-h-screen bg-white">
       <header className="lf-header border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <Link href="/" className="flex items-center gap-2">
+        <div className="mx-auto grid max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3">
+          <Link href="/" className="flex items-center gap-2 justify-self-start">
             <Logo className="h-10 w-10" />
             <span className="font-bold text-slate-900">{APP_NAME}</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <span className="hidden text-sm text-slate-500 sm:inline">Step {idx + 1} of {totalSteps}: {step.label}</span>
+          <div className="flex items-center justify-center">
             <ThemeToggle />
           </div>
+          <span className="hidden justify-self-end text-sm text-slate-500 sm:inline">Step {idx + 1} of {totalSteps}: {step.label}</span>
         </div>
         <div className="mx-auto max-w-3xl px-4 pb-3">
           <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-green-600 transition-all" style={{ width: `${((idx + 1) / totalSteps) * 100}%` }} /></div>
