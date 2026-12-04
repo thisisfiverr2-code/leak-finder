@@ -57,7 +57,7 @@ function ExampleRing({ value, label, text }: { value: number; label: string; tex
   return (
     <div className="score-card">
       <svg
-        className="ring"
+        className="score-ring"
         width={size}
         height={size}
         viewBox={`0 0 ${size} ${size}`}

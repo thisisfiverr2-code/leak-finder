@@ -459,6 +459,14 @@ html[data-theme="dark"] #scores {
   align-items: center;
 }
 
+/* The ring SVG. Its class must NOT be "ring": Tailwind's ring utility
+   turns that into a blue box-shadow around the SVG, which is the blue
+   box that showed on the live site. flex:none keeps it at its full
+   92px in the card instead of shrinking. */
+.score-ring {
+  flex: none;
+}
+
 .score-card h3 {
   font-size: 19px;
   color: var(--lf-ink);
