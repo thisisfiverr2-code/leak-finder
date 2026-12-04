@@ -18,13 +18,14 @@
  * month, then $1.50 per 1,000 records pay-as-you-go on their LinkedIn
  * Scraper API. Prices change, check brightdata.com before committing.
  *
- * IMPORTANT, dataset ID: use the LinkedIn Profile *Scraper API*
- * dataset (created under Data Products → Scraper API), NOT the bulk
- * "people profiles" dataset gd_l1viktl72bvl7bjuj0. That bulk dataset
- * (677M records, refreshed monthly) carries a $250 minimum order and
- * is separate from the 5,000 free Scraper API credits, do NOT buy
- * it or paste it as BRIGHTDATA_DATASET_ID for live lookup. Live
- * lookup must trigger the Scraper API dataset.
+ * IMPORTANT, dataset ID: the LinkedIn Profile Scraper API dataset
+ * ID is gd_l1viktl72bvl7bjuj0, the same ID shown for the "LinkedIn
+ * people profiles" dataset in the Marketplace. The difference is
+ * how it is used, not the ID: live lookup here triggers it through
+ * the Scraper API (POST /datasets/v3/trigger), billed per
+ * successful record against the 5,000 free credits. Never use the
+ * Marketplace "Proceed to purchase" flow for this dataset, that is
+ * the bulk buy with a $250 minimum order. Do NOT buy it.
  *
  * How it works here:
  *  1. Trigger a dataset collection for the LinkedIn profile URL

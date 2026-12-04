@@ -61,10 +61,13 @@ const DATASET_ENV: Partial<Record<SocialPlatform, string>> = {
   x: "BRIGHTDATA_X_DATASET_ID",
   tiktok: "BRIGHTDATA_TIKTOK_DATASET_ID",
   youtube: "BRIGHTDATA_YOUTUBE_DATASET_ID",
-  // LinkedIn uses BRIGHTDATA_DATASET_ID via src/lib/brightdata.ts,   // do NOT point it at the bulk "people profiles" dataset
-  // gd_l1viktl72bvl7bjuj0: that is a bulk dataset with a $250 minimum
-  // order, separate from the 5,000 free Scraper API credits. Live
-  // lookup must use the LinkedIn Profile Scraper dataset.
+  // LinkedIn uses BRIGHTDATA_DATASET_ID via src/lib/brightdata.ts.
+  // The Scraper API dataset ID is gd_l1viktl72bvl7bjuj0, the same ID
+  // as the Marketplace "LinkedIn people profiles" dataset. That is
+  // correct here: live lookup triggers it through the Scraper API,
+  // billed per record against the free credits. Never use the
+  // Marketplace "Proceed to purchase" flow, that is the $250 minimum
+  // bulk buy.
 };
 
 function toNum(v: unknown): number | undefined {
