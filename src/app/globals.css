@@ -263,6 +263,32 @@ html[data-theme="light"] .lf-dark .text-\[\#d4a017\] { color: #92600a; }
 html[data-theme="light"] .lf-dark .hover\:bg-white\/15:hover { background-color: #e7e5e4; }
 html[data-theme="light"] .lf-dark .hover\:text-\[\#d4a017\]:hover { color: #92600a; }
 
+/* ------------------------------------------------------------------ */
+/* Section bands, Dec 2026 (Daniel's edit): each homepage section     */
+/* gets its own background tone, so scrolling into a new section is    */
+/* visible as a new section, in both themes. The form section also     */
+/* carries decorative shapes (see page.tsx), so it never reads empty.  */
+/* ------------------------------------------------------------------ */
+
+.lf-band-scores { background-color: #ece9db; }
+.lf-band-form { background-color: #e6efe7; }
+.lf-band-how { background-color: #f7f5ee; }
+.lf-band-features { background-color: #ece9db; }
+.lf-band-reviews { background-color: #e6efe7; }
+
+html[data-theme="dark"] .lf-band-scores { background-color: #10231a; }
+html[data-theme="dark"] .lf-band-form { background-color: #062e1a; }
+html[data-theme="dark"] .lf-band-how { background-color: #0a0a0a; }
+html[data-theme="dark"] .lf-band-features { background-color: #0b1f14; }
+html[data-theme="dark"] .lf-band-reviews { background-color: #06231a; }
+
+/* In Light, .lf-dark sections are all forced to #f7f5ee above; these
+   more specific rules win, so each band keeps its own tone. */
+html[data-theme="light"] .lf-dark.lf-band-form { background-color: #e6efe7; }
+html[data-theme="light"] .lf-dark.lf-band-how { background-color: #f7f5ee; }
+html[data-theme="light"] .lf-dark.lf-band-features { background-color: #ece9db; }
+html[data-theme="light"] .lf-dark.lf-band-reviews { background-color: #e6efe7; }
+
 /* Leak Finder chatbot, colours follow the Light / Dark theme toggle.
    Light (white version) is the default. When the theme toggle sets
    data-theme="dark" or a .dark class on the root, the dark values win.

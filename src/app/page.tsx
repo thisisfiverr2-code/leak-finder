@@ -374,7 +374,7 @@ export default function Home() {
       </div>
 
       {/* The three percentages, example, clearly labelled, kept on the page under the hero */}
-      <section className="bg-[#f7f5ee]">
+      <section className="lf-band-scores">
         <div className="mx-auto max-w-6xl px-4 pb-14">
           <p className="text-xs font-semibold uppercase tracking-widest text-stone-500">
             Example, what a typical executive coach sees
@@ -390,9 +390,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Luxury section, deep green flowing into black, the audit form lives here */}
-      <section id="start-audit" className="lf-dark scroll-mt-4 bg-gradient-to-b from-[#0a0a0a] via-[#0a5c2e] to-[#062e1a]">
-        <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-24">
+      {/* Luxury section, deep green flowing into black, the audit form lives here.
+          Decorative shapes behind the form, so the band never reads empty. */}
+      <section id="start-audit" className="lf-dark lf-band-form relative scroll-mt-4 overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#0e7a3d]/25 blur-3xl" />
+          <div className="absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-[#d4a017]/20 blur-3xl" />
+          <div className="absolute right-[6%] top-12 h-48 w-48 rounded-full border border-[#d4a017]/30" />
+          <div className="absolute bottom-16 left-[5%] h-24 w-24 rounded-full border border-[#0e7a3d]/30" />
+          <div
+            className="absolute left-[10%] top-1/3 h-44 w-44 opacity-70"
+            style={{
+              backgroundImage: "radial-gradient(rgba(14,122,61,0.28) 1.5px, transparent 1.5px)",
+              backgroundSize: "22px 22px",
+            }}
+          />
+          <div
+            className="absolute bottom-10 right-[16%] h-28 w-28 opacity-60"
+            style={{
+              backgroundImage: "radial-gradient(rgba(212,160,23,0.35) 1.5px, transparent 1.5px)",
+              backgroundSize: "18px 18px",
+            }}
+          />
+        </div>
+        <div className="relative mx-auto max-w-3xl px-4 py-20 text-center sm:py-24">
           <span className="mx-auto block h-px w-16 bg-[#d4a017]" aria-hidden="true" />
           <p className="mt-8 font-serif text-3xl leading-snug text-[#f5f1e8] sm:text-4xl">
             Quiet work. Serious results.
@@ -469,7 +490,7 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="lf-dark bg-gradient-to-b from-[#062e1a] to-[#0a0a0a]">
+      <section id="how" className="lf-dark lf-band-how">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <h2 className="text-2xl font-bold text-[#f5f1e8]">How it works</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -489,7 +510,7 @@ export default function Home() {
       </section>
 
       {/* What you get */}
-      <section id="features" className="lf-dark scroll-mt-4 bg-gradient-to-b from-[#0a0a0a] to-[#062e1a]">
+      <section id="features" className="lf-dark lf-band-features scroll-mt-4">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <h2 className="text-2xl font-bold text-[#f5f1e8]">What your report shows you</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -520,7 +541,7 @@ export default function Home() {
       </section>
 
       {/* Reviews, Daniel's 6 real client reviews, fast slider */}
-      <section className="lf-dark bg-gradient-to-b from-[#062e1a] to-[#0a0a0a]">
+      <section className="lf-dark lf-band-reviews">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <h2 className="text-2xl font-bold text-[#f5f1e8]">What coaches say</h2>
           <p className="mt-2 text-sm text-stone-300">
