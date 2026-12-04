@@ -261,7 +261,12 @@ export default function AuditWizard() {
 
   async function uploadScreenshotAndFinish() {
     if (!screenshotFile) {
-      await runAudit(false);
+      // Skip: the audit result is already saved in sessionStorage by
+      // the first runAudit call, so go straight to it. Do NOT re-run
+      // runAudit(false) here, it would return needsScreenshot again
+      // and trap the coach on this panel, and it would save a second
+      // row to the Sheet.
+      router.push("/results");
       return;
     }
     setLoading(true);

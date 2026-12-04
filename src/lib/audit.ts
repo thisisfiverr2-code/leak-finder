@@ -92,6 +92,12 @@ export function runAudit(
 
   const c = input.checks;
   const socials = input.socials;
+  // LinkedIn was actually provided (picked + a URL pasted). Only then
+  // does a failed Bright Data read mean "we need a screenshot". A coach
+  // who said "Don't have" or "Not using this" has no LinkedIn to
+  // screenshot, so they must never be asked for one.
+  const linkedinProvided =
+    socials.linkedin?.status === "link" && Boolean(input.linkedinUrl?.trim());
   const activeSocials = (Object.keys(socials) as Array<keyof typeof socials>).filter(
     (k) => socials[k].status === "link" && socials[k].url.trim()
   );
@@ -452,7 +458,10 @@ export function runAudit(
   }
 
   // --- Gaps: where clients fall off, what they need, what they gain ---
-  if (!profileFetched && !input.screenshotUploaded) {
+  // Only when the coach actually gave a LinkedIn URL and we could not
+  // read it. A coach with no LinkedIn gets the "No LinkedIn presence"
+  // gap instead, never this one.
+  if (linkedinProvided && !profileFetched && !input.screenshotUploaded) {
     gaps.push({
       id: "linkedin-unreadable",
       title: "LinkedIn profile could not be read automatically",
@@ -804,7 +813,7 @@ export function runAudit(
     unusedOpportunities,
     platformViews,
     monetisation,
-    needsScreenshot: !profileFetched,
+    needsScreenshot: linkedinProvided && !profileFetched && !input.screenshotUploaded,
     summary:
       gaps.length === 0
         ? "No major leaks found. Your profile, website and funnel are covering the basics, focus on consistency and proof."
