@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 export type Theme = "light" | "dark";
 export const THEME_STORAGE_KEY = "leak-finder-theme";
 
-/** Dark is the default, the current deep green into black premium look. */
-export const DEFAULT_THEME: Theme = "dark";
+/** Light is the default, the white version in the style of Daniel's landing page design. */
+export const DEFAULT_THEME: Theme = "light";
 
 export function getStoredTheme(): Theme | null {
   try {
@@ -27,8 +27,8 @@ export function applyTheme(theme: Theme) {
 }
 
 /**
- * Header button that switches the whole site between Dark (default) and
- * Light (the white version, in the style of Daniel's landing page design).
+ * Header button that switches the whole site between Light (default, the
+ * white version) and Dark (the deep green into black premium look).
  * The choice is saved in localStorage, so it sticks on the next visit.
  */
 export default function ThemeToggle() {

@@ -147,15 +147,11 @@ html[data-theme="dark"] header.lf-header {
 /* Logo: Daniel's original emblem, shown whole in a white disc, in both
    themes (see components/Logo.tsx). No dark variant is used. */
 
-/* Dashboard mockup in Dark: a softer green border and shadow, and a
-   deepened blob, so the card sits naturally on the hero gradient. */
+/* Dashboard mockup in Dark: a softer green border and shadow, so the
+   card sits naturally on the hero. */
 html[data-theme="dark"] .lf-mockup {
   border-color: rgba(76, 185, 122, 0.22);
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
-}
-
-html[data-theme="dark"] .lf-blob {
-  background-color: #0a5c2e;
 }
 
 /* Tone down the neon mint greens in Dark to a richer emerald, so the
@@ -299,16 +295,18 @@ html[data-theme="dark"] {
   --lf-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
 }
 
-/* Preview typography: Archivo for body and headings, Playfair Display
-   for the luxury heading, step numbers and review quotes. */
+/* Typography: Manrope for body and UI, Fraunces (an editorial serif with
+   real character) for headings, the luxury heading, step numbers and
+   review quotes. This replaces the old Archivo + Playfair pairing, which
+   read as generic and AI-made. */
 body {
-  font-family: "Archivo", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
 }
 
 h1,
 h2,
 h3 {
-  font-family: "Archivo", system-ui, sans-serif;
+  font-family: "Fraunces", Georgia, serif;
 }
 
 /* Homepage sections: 72px padding, and the 5px straight gradient bar
@@ -500,7 +498,7 @@ html[data-theme="dark"] #scores {
 }
 
 .explain-card .num {
-  font-family: "Archivo", system-ui, sans-serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 44px;
   font-weight: 800;
   color: var(--lf-green);
@@ -550,12 +548,14 @@ html[data-theme="dark"] #scores {
 /* Luxury section (How it works + the audit wizard), exactly like the
    preview: gold glow top right, green glow bottom left, dot grid,
    soft gradient, and a gold top / green bottom inset edge. */
+/* The luxury section uses a real photo (two coaches working through
+   strategy) under a warm white veil, instead of the gradient glows
+   and dot grid. A real picture reads human, not AI-made. The veil
+   keeps the dark heading and lede readable. */
 .luxury {
   background:
-    radial-gradient(620px 340px at 88% 6%, rgba(217, 165, 20, 0.2), transparent 62%),
-    radial-gradient(560px 380px at 6% 88%, rgba(14, 124, 63, 0.16), transparent 62%),
-    radial-gradient(circle at 1px 1px, rgba(14, 124, 63, 0.13) 1.5px, transparent 0) 0 0 / 28px 28px,
-    linear-gradient(180deg, #fffef9 0%, #f3f0e2 55%, #e9e2c8 100%);
+    linear-gradient(rgba(255, 254, 249, 0.82), rgba(243, 240, 226, 0.88)),
+    url(/images/coach-strategy.jpg) center / cover;
   color: var(--lf-ink);
   border-top: 0;
   border-bottom: 0;
@@ -583,10 +583,8 @@ html[data-theme="dark"] .luxury {
   --lf-gold-tint: rgba(217, 165, 20, 0.16);
   --lf-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
   background:
-    radial-gradient(620px 340px at 88% 6%, rgba(232, 201, 94, 0.14), transparent 62%),
-    radial-gradient(560px 380px at 6% 88%, rgba(53, 169, 104, 0.2), transparent 62%),
-    radial-gradient(circle at 1px 1px, rgba(232, 201, 94, 0.12) 1.5px, transparent 0) 0 0 / 28px 28px,
-    linear-gradient(180deg, #0a2e1d 0%, #072417 45%, #030d08 100%);
+    linear-gradient(rgba(4, 22, 14, 0.84), rgba(3, 13, 8, 0.88)),
+    url(/images/coach-strategy.jpg) center / cover;
   color: #f4f1e4;
 }
 
@@ -621,7 +619,7 @@ html[data-theme="dark"] .luxury .lux-kicker {
 }
 
 .luxury h2 {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-weight: 600;
   font-size: clamp(32px, 4.6vw, 46px);
   line-height: 1.15;
@@ -790,7 +788,7 @@ html[data-theme="dark"] .cdot.done {
 }
 
 .lux-step .lux-num {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-style: italic;
   font-size: 30px;
   color: var(--lf-gold);
@@ -864,7 +862,7 @@ html[data-theme="dark"] .cdot.done {
 
 @media (max-width: 540px) {
   .funnel {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 }
 
@@ -939,7 +937,7 @@ html[data-theme="dark"] #reviews {
 
 .review-card blockquote {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-style: italic;
   font-size: clamp(19px, 2.6vw, 23px);
   line-height: 1.5;
@@ -1048,8 +1046,13 @@ html[data-theme="dark"] .lf-home > section.cta-sec {
   background: #020805;
 }
 
+/* The closing banner uses a real photo (a warm business meeting over
+   coffee) under a dark veil, instead of the green gradient. The white
+   text stays readable on the veil in both themes. */
 .cta-banner {
-  background: linear-gradient(118deg, #0e4d29 0%, #062315 45%, #020805 100%);
+  background:
+    linear-gradient(118deg, rgba(6, 35, 21, 0.86) 0%, rgba(2, 8, 5, 0.88) 100%),
+    url(/images/coach-meeting.jpg) center / cover;
   border-radius: 24px;
   color: #f4f1e4;
   padding: 48px;
@@ -1062,7 +1065,9 @@ html[data-theme="dark"] .lf-home > section.cta-sec {
 
 html[data-theme="dark"] .cta-banner {
   border: 1px solid rgba(232, 201, 94, 0.4);
-  background: linear-gradient(118deg, #0a3a1f 0%, #04160e 55%, #000000 100%);
+  background:
+    linear-gradient(118deg, rgba(4, 22, 14, 0.88) 0%, rgba(0, 0, 0, 0.88) 100%),
+    url(/images/coach-meeting.jpg) center / cover;
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
 }
 
@@ -1083,6 +1088,8 @@ html[data-theme="dark"] .cta-banner {
 .cta-banner .cta-chart {
   flex: none;
   margin-left: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 @media (max-width: 760px) {

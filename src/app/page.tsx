@@ -106,20 +106,19 @@ function DashboardMockup() {
   const actions = ["Improve lead follow-up process", "Optimize conversion flow", "Reduce customer churn"];
   return (
     <div className="relative">
-      {/* Large soft green blob behind the mockup, like the design */}
-      <div
+      {/* Real photo behind the mockup, instead of the green gradient blob.
+          A real picture of coaches at work reads human, not AI-made. */}
+      <img
+        src="/images/coach-hero.jpg"
+        alt=""
         aria-hidden="true"
-        className="lf-blob absolute -right-6 -top-8 h-64 w-64 bg-[#0e7a3d] opacity-90 sm:h-80 sm:w-80"
+        className="absolute -right-6 -top-8 h-64 w-64 object-cover sm:h-80 sm:w-80"
         style={{ borderRadius: "58% 42% 55% 45% / 52% 60% 40% 48%" }}
       />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-10 -left-4 h-40 w-40 bg-[#0e7a3d]/30 blur-2xl"
-        style={{ borderRadius: "50%" }}
-      />
       <div className="lf-mockup relative flex overflow-hidden rounded-2xl border border-stone-200 bg-[#fdfcf7] text-left shadow-2xl">
-        {/* Dark green sidebar */}
-        <div className="w-32 shrink-0 bg-[#062e1a] px-3 py-4 text-white sm:w-40">
+        {/* Dark green sidebar, hidden on very small phones so the
+            overview panel gets the full width. */}
+        <div className="hidden w-32 shrink-0 bg-[#062e1a] px-3 py-4 text-white min-[480px]:block sm:w-40">
           <p className="flex items-center gap-1.5 text-xs font-bold sm:text-sm">
             <span className="flex items-end gap-[2px]" aria-hidden="true">
               <span className="h-2.5 w-1 rounded-sm bg-[#0e7a3d]" />
@@ -287,7 +286,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3">
           <Link href="/" className="flex items-center gap-3 justify-self-start">
             <Logo />
-            <span className="leading-tight">
+            <span className="hidden leading-tight min-[480px]:block">
               <span className="block text-lg font-bold text-[#0a0a0a]">{APP_NAME}</span>
               <span className="block text-[11px] font-semibold tracking-widest text-stone-500">{LOGO_TAGLINE}</span>
             </span>
@@ -300,8 +299,9 @@ export default function Home() {
               <a href="#how" className="hover:text-[#0e7a3d]">How It Works</a>
               <a href="#scores" className="hover:text-[#0e7a3d]">Features</a>
             </nav>
-            <a href="#how" className="min-h-[44px] rounded-full bg-[#0e7a3d] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0a5c2e]">
-              Find My Revenue Leaks →
+            <a href="#how" className="min-h-[44px] rounded-full bg-[#0e7a3d] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0a5c2e] sm:px-5">
+              <span className="sm:hidden">Find My Leaks</span>
+              <span className="hidden sm:inline">Find My Revenue Leaks →</span>
             </a>
           </div>
         </div>
@@ -320,10 +320,10 @@ export default function Home() {
             <p className="mt-5 text-lg font-bold leading-snug text-[#0e7a3d]">{APP_WELCOME}</p>
             <p className="mt-3 max-w-xl text-lg leading-relaxed text-stone-600">{APP_DESCRIPTION}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#how" className="min-h-[56px] rounded-full bg-[#0e7a3d] px-8 py-3.5 text-lg font-semibold text-white hover:bg-[#0a5c2e]">
+              <a href="#how" className="block min-h-[56px] w-full rounded-full bg-[#0e7a3d] px-8 py-3.5 text-center text-lg font-semibold text-white hover:bg-[#0a5c2e] sm:inline-block sm:w-auto">
                 Find My Revenue Leaks →
               </a>
-              <a href="#how" className="flex min-h-[56px] items-center gap-2 rounded-full border border-stone-400 bg-[#fdfcf7] px-7 py-3.5 text-base font-semibold text-[#0a0a0a] hover:border-[#0e7a3d] hover:text-[#0e7a3d]">
+              <a href="#how" className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full border border-stone-400 bg-[#fdfcf7] px-7 py-3.5 text-base font-semibold text-[#0a0a0a] hover:border-[#0e7a3d] hover:text-[#0e7a3d] sm:w-auto">
                 <span aria-hidden="true">▶</span> See How It Works
               </a>
             </div>
@@ -458,7 +458,7 @@ export default function Home() {
             <div className="cta-text">
               <h2>Every Missed Opportunity Has a Cost.</h2>
               <p>Find the gaps in your business before they cost you another opportunity.</p>
-              <a href="#how" className="mt-7 inline-block min-h-[56px] rounded-full bg-[#0e7a3d] px-8 py-3.5 text-lg font-semibold text-white hover:bg-[#0a5c2e]">
+              <a href="#how" className="mt-7 block min-h-[56px] w-full rounded-full bg-[#0e7a3d] px-8 py-3.5 text-center text-lg font-semibold text-white hover:bg-[#0a5c2e] sm:inline-block sm:w-auto">
                 Find My Revenue Leaks →
               </a>
             </div>
