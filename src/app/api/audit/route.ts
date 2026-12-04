@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { fetchLinkedInProfile } from "@/lib/brightdata";
 import { fetchYouTubeRank } from "@/lib/youtube";
 import { fetchPublicSocialProfile, fetchSocialProfile } from "@/lib/socials";
 import { runAudit } from "@/lib/audit";
@@ -11,16 +10,21 @@ import type { AuditFormInput, PublicSocialFetch, YouTubeRank } from "@/lib/types
  * POST /api/audit
  * Body: AuditFormInput
  * 1. Validate email + LinkedIn URL (email is required before results).
- * 2. Try Bright Data for the live LinkedIn profile (primary).
- *    In parallel: YouTube rank (YouTube Data API v3, else Bright Data)
- *    and Instagram / Facebook / X / TikTok reads, FREE FIRST:
- *    TikTok / Facebook / X from the public web, Bright Data only as
- *    a fallback; Instagram via Bright Data primary (free web is
- *    limited). No login, no screenshot for those. Secondary platforms
- *    poll briefly so the audit stays inside Vercel's 60s limit.
+ * 2. Run the fast social reads (YouTube rank, Instagram / Facebook /
+ *    X / TikTok, FREE FIRST). LinkedIn is NOT read here: the live
+ *    LinkedIn lookup is slow (Bright Data can take 60-90s) and
+ *    Vercel Hobby kills functions at 60s, so waiting for it traps the
+ *    coach on a loading screen. Instead the audit is computed fast
+ *    from the form answers and the fast social reads, saved to the
+ *    Sheet, and AZA researches LinkedIn in the background and emails
+ *    the full report within 3-5 minutes. No screenshot prompt here
+ *    either, the pipeline handles LinkedIn, and if it cannot be read
+ *    the email asks for a screenshot or a call.
  * 3. Run the rule-based audit (works even with no profile data).
  * 4. Save to Google Sheet (best-effort, never blocks the result).
  * Returns: { result, profileFetched, needsScreenshot, savedToSheet }
+ * profileFetched is always false here (LinkedIn is researched by AZA),
+ * needsScreenshot is always false (no screenshot step in the app).
  */
 export async function POST(req: Request) {
   try {
@@ -40,14 +44,13 @@ export async function POST(req: Request) {
     const input = body as AuditFormInput;
     const socials = input.socials ?? ({} as AuditFormInput["socials"]);
 
-    // LinkedIn first (it polls Bright Data, up to ~45s). YouTube and
-    // the other socials run in parallel, the YouTube API and
-    // public-web fetches are fast, and their Bright Data fallbacks
-    // poll briefly (2 polls) so the audit stays inside Vercel's 60s limit.
-    const [bright, youtube, instagram, facebook, x, tiktok] = await Promise.all([
-      linkedinLocked || !input.linkedinUrl
-        ? Promise.resolve({ ok: false as const, error: "unavailable" as const })
-        : fetchLinkedInProfile(input.linkedinUrl),
+    // LinkedIn is researched by AZA in the background (see the header
+    // comment), so the app does not call Bright Data for it here and
+    // the audit returns fast. YouTube and the other socials run in
+    // parallel, the YouTube API and public-web fetches are fast, and
+    // their Bright Data fallbacks poll briefly (2 polls) so the audit
+    // stays fast.
+    const [youtube, instagram, facebook, x, tiktok] = await Promise.all([
       socials.youtube?.status === "link" && socials.youtube.url.trim()
         ? fetchYouTubeRank(socials.youtube.url)
         : Promise.resolve(null as YouTubeRank | null),
@@ -65,7 +68,9 @@ export async function POST(req: Request) {
         : Promise.resolve(null as PublicSocialFetch | null),
     ]);
 
-    const profile = bright.ok ? bright.profile : null;
+    // No live LinkedIn profile here, AZA researches it after the
+    // audit is saved and emails the full report.
+    const profile = null;
     const socialFetch: Partial<Record<SocialKey, PublicSocialFetch>> = {};
     if (instagram) socialFetch.instagram = instagram;
     if (facebook) socialFetch.facebook = facebook;
@@ -86,8 +91,8 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       result,
-      profileFetched: result.profileFetched,
-      needsScreenshot: result.needsScreenshot,
+      profileFetched: false,
+      needsScreenshot: false,
       savedToSheet,
     });
   } catch (err) {

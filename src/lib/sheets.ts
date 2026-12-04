@@ -100,6 +100,46 @@ export async function appendChatLeadToSheet(email: string, message: string): Pro
   }
 }
 
+/**
+ * Read the most recent audit rows for the AZA email pipeline. The
+ * pipeline (a background check run by AZA, not by the app) polls
+ * GET /api/pending, which calls this, to find audits whose full
+ * report has not been emailed yet. Returns the rows newest-first,
+ * each as an object keyed by the SHEET_COLUMNS header names. Rows
+ * that are not audits (chat leads, test rows) are still returned;
+ * the pipeline filters them by email and timestamp.
+ */
+export async function readRecentAudits(limit = 30): Promise<Array<Record<string, string>>> {
+  const cfg = getAuth();
+  if (!cfg) return [];
+  try {
+    const sheets = google.sheets({ version: "v4", auth: cfg.auth });
+    const res = await sheets.spreadsheets.values.get({
+      spreadsheetId: cfg.sheetId,
+      range: "A1:AB1000",
+    });
+    const rows = (res.data.values ?? []) as string[][];
+    if (rows.length < 2) return [];
+    const headers = rows[0];
+    const data = rows.slice(1);
+    const out = data
+      .map((r) => {
+        const obj: Record<string, string> = {};
+        headers.forEach((h, i) => {
+          obj[h] = r[i] ?? "";
+        });
+        return obj;
+      })
+      .filter((o) => o.timestamp && o.email)
+      .reverse()
+      .slice(0, limit);
+    return out;
+  } catch (err) {
+    console.error("[sheets] read failed:", err);
+    return [];
+  }
+}
+
 export async function appendToSheet(input: AuditFormInput, result: AuditResult): Promise<{ ok: boolean; reason?: string }> {
   const cfg = getAuth();
   if (!cfg) {

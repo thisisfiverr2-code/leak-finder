@@ -113,6 +113,7 @@ export default function AuditWizard() {
   const [needsScreenshot, setNeedsScreenshot] = useState(false);
   const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
   const [screenshotDone, setScreenshotDone] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
   const [youtubeRank, setYoutubeRank] = useState<YouTubeRank | null>(null);
   const [youtubeChecking, setYoutubeChecking] = useState(false);
 
@@ -236,7 +237,7 @@ export default function AuditWizard() {
   async function runAudit(withScreenshot = false) {
     setLoading(true);
     setError("");
-    setLoadingMsg("Analysing your LinkedIn profile…");
+    setLoadingMsg("Preparing your report…");
     try {
       const res = await fetch("/api/audit", {
         method: "POST",
@@ -247,12 +248,13 @@ export default function AuditWizard() {
       if (!res.ok || !data.result) throw new Error(data.error || "Audit failed. Please try again.");
       sessionStorage.setItem("coach-audit-result", JSON.stringify(data.result));
       sessionStorage.setItem("coach-audit-form", JSON.stringify(form));
-      if (data.needsScreenshot && !withScreenshot) {
-        setNeedsScreenshot(true);
-        setLoading(false);
-        return;
-      }
-      router.push("/results");
+      // The full report, with the live LinkedIn research, is emailed
+      // to the coach within 3-5 minutes by AZA. The app does not wait
+      // for LinkedIn and does not show results on screen, it just
+      // confirms the report is on its way.
+      setEmailSent(true);
+      setLoading(false);
+      return;
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
     } finally {
@@ -611,8 +613,29 @@ export default function AuditWizard() {
           <div className="lf-step-card rounded-2xl bg-white p-8 text-center shadow-sm">
             <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-green-600" aria-hidden="true" />
             <h2 className="mt-4 text-xl font-bold text-slate-900">{loadingMsg}</h2>
-            <p className="mt-2 text-sm text-slate-600">Reading your live LinkedIn profile, checking your YouTube rank, your website and funnel… This usually takes 10-20 seconds.</p>
+            <p className="mt-2 text-sm text-slate-600">Saving your audit and getting your report ready. This only takes a few seconds.</p>
           </div>
+        ) : emailSent ? (
+          <section className="lf-step-card rounded-2xl bg-white p-6 text-center shadow-sm sm:p-8">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl text-green-700" aria-hidden="true">✓</div>
+            <h2 className="mt-4 text-2xl font-bold text-slate-900">You are all set, {form.name ? form.name.split(" ")[0] : "thank you"}</h2>
+            <p className="mx-auto mt-3 max-w-md text-slate-600">
+              Your full report is on its way to <strong className="text-slate-900">{form.email}</strong>.
+              We are researching your LinkedIn profile live right now, and your complete ranking,
+              your leaks and what to fix first will land in your inbox in <strong className="text-slate-900">3 to 5 minutes</strong>.
+            </p>
+            <p className="mx-auto mt-3 max-w-md text-sm text-slate-500">
+              Please check your inbox (and your spam folder, just in case). If nothing arrives in 5 minutes, reply to the confirmation or book a free call and we will send it again.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <a href="https://calendly.com/danielisagod/30min" target="_blank" rel="noreferrer" className="min-h-[52px] rounded-full bg-green-600 px-6 py-3 font-semibold text-white hover:bg-green-500">
+                Book a free call with Daniel
+              </a>
+              <a href="https://danielfemi.com" target="_blank" rel="noreferrer" className="min-h-[52px] rounded-full border border-slate-300 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-100">
+                Visit danielfemi.com
+              </a>
+            </div>
+          </section>
         ) : needsScreenshot ? (
           /* FALLBACK ONLY, shown only when Bright Data could not read the LinkedIn profile.
              This is NOT the main flow. No login is asked for. */
