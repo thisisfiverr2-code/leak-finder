@@ -41,6 +41,10 @@ export type PlatformMonetisation = {
    * answers, "not-seen" when we could not read the profile at all. */
   confidence: "live" | "answers-only" | "not-seen";
   note: string;
+  /** How much the coach has made from this profile, when they told
+   * us (LinkedIn only). Recorded so the revenue is visible in the
+   * Sheet and the results, not just in the form answers. */
+  revenueRange?: string;
 };
 
 type Signal = { method: MonetisationMethod; patterns: RegExp[] };

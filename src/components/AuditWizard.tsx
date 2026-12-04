@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   FOLLOWER_RANGES,
   MONEY_METHODS,
+  REVENUE_RANGES,
   SOCIAL_PLATFORMS,
   VIEW_RANGES,
   YOUTUBE_MONEY_EXTRA,
@@ -438,19 +439,39 @@ export default function AuditWizard() {
             <p className="font-semibold text-slate-900">Your numbers on {platform.label}</p>
             <p className="mt-1 text-xs text-slate-500">Rough is fine, pick the closest range. We never guess an exact number for you.</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <label className="block text-sm font-semibold text-slate-800">
-                {followersLabel}
-                <select
-                  value={s.followersRange ?? ""}
-                  onChange={(e) => patchSocial(platformKey, { followersRange: e.target.value || undefined })}
-                  className="mt-1 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-normal"
-                >
-                  <option value="">Not sure / skip</option>
-                  {FOLLOWER_RANGES.map((r) => (
-                    <option key={r} value={r}>{r}</option>
-                  ))}
-                </select>
-              </label>
+              {isLinkedIn ? (
+                // LinkedIn: followers and monetisation are discovered
+                // from the live profile read, so we do not ask for
+                // them. Revenue is private and cannot be discovered,
+                // so that is what we ask instead.
+                <label className="block text-sm font-semibold text-slate-800">
+                  How much have you made from your LinkedIn profile?
+                  <select
+                    value={s.revenueRange ?? ""}
+                    onChange={(e) => patchSocial(platformKey, { revenueRange: e.target.value || undefined })}
+                    className="mt-1 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-normal"
+                  >
+                    <option value="">Not sure / skip</option>
+                    {REVENUE_RANGES.map((r) => (
+                      <option key={r} value={r}>{r}</option>
+                    ))}
+                  </select>
+                </label>
+              ) : (
+                <label className="block text-sm font-semibold text-slate-800">
+                  {followersLabel}
+                  <select
+                    value={s.followersRange ?? ""}
+                    onChange={(e) => patchSocial(platformKey, { followersRange: e.target.value || undefined })}
+                    className="mt-1 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-normal"
+                  >
+                    <option value="">Not sure / skip</option>
+                    {FOLLOWER_RANGES.map((r) => (
+                      <option key={r} value={r}>{r}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <label className="block text-sm font-semibold text-slate-800">
                 {viewsLabel}
                 <select
@@ -483,8 +504,10 @@ export default function AuditWizard() {
           </div>
         ) : null}
 
-        {/* Monetisation, tap every way you earn from this audience. */}
-        {!locked ? (
+        {/* Monetisation, tap every way you earn from this audience.
+            LinkedIn is excluded: the profile read discovers the
+            methods, and revenue is asked above instead. */}
+        {!locked && !isLinkedIn ? (
           <div className="mt-4 rounded-xl border border-slate-200 p-4">
             <p className="font-semibold text-slate-900">How do you make money from your {platform.label} audience?</p>
             <p className="mt-1 text-xs text-slate-500">Tap all that apply. If none, leave them all off, your report will say so plainly.</p>

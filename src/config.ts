@@ -149,3 +149,17 @@ export const VIEW_RANGES = [
   "5,000-10,000",
   "Over 10,000",
 ] as const;
+
+/** Rough revenue ranges for "how much have you made from this
+ * profile". Asked on LinkedIn only, because followers and
+ * monetisation methods are discovered from the live profile read,
+ * but revenue is private and cannot be discovered. Never treated
+ * as exact numbers. */
+export const REVENUE_RANGES = [
+  "Nothing yet",
+  "Under $1,000",
+  "$1,000 - $5,000",
+  "$5,000 - $10,000",
+  "$10,000 - $50,000",
+  "Over $50,000",
+] as const;

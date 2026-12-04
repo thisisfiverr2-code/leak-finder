@@ -21,6 +21,11 @@ export type SocialAnswer = {
   watchHours?: number;
   /** Monetisation methods the coach tapped on that platform's step. */
   moneyMethods?: string[];
+  /** How much the coach has made from this profile. Asked on
+   * LinkedIn only: followers and monetisation methods are discovered
+   * from the live profile read, but revenue is private and cannot be
+   * discovered, so the app asks it instead. */
+  revenueRange?: string;
 };
 
 export type AuditFormInput = {

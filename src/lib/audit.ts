@@ -297,14 +297,35 @@ export function runAudit(
             : "LinkedIn profile read live via Bright Data. Follower count was not in the returned data."
           : "LinkedIn profile could not be read automatically, views are based on your answers only.",
       });
-      monetisation.push(
-        checkMonetisation("LinkedIn", `${liText} ${funnelText}`, {
-          ...commonExtra,
-          answerMethods: (socials.linkedin.moneyMethods ?? []) as MonetisationMethod[],
-          liveText: profileFetched,
-          notRead: !profileFetched,
-        })
-      );
+      // LinkedIn monetisation is discovered from the live profile
+      // text, not from form answers: the coach is no longer asked
+      // for followers or monetisation methods on the LinkedIn step.
+      // Revenue is the one thing the profile cannot show, so the
+      // coach is asked for it, and it is recorded here.
+      const liRevenue = socials.linkedin.revenueRange;
+      const liMonetisation = checkMonetisation("LinkedIn", `${liText} ${funnelText}`, {
+        ...commonExtra,
+        answerMethods: [],
+        liveText: profileFetched,
+        notRead: !profileFetched,
+      });
+      liMonetisation.revenueRange = liRevenue;
+      if (liRevenue) {
+        if (liRevenue === "Nothing yet") {
+          liMonetisation.note += " You have not made anything from your LinkedIn profile yet.";
+        } else {
+          liMonetisation.note += ` You have made ${liRevenue} from your LinkedIn profile.`;
+          if (!liMonetisation.hasAny) {
+            // They are earning, even though no method is visible in
+            // the profile text, so do not report "no way to make
+            // money" when they already are.
+            liMonetisation.hasAny = true;
+            liMonetisation.topGap =
+              "You are earning from LinkedIn, but no booking link, lead magnet or offer is visible in your profile, so new visitors cannot see how to pay you.";
+          }
+        }
+      }
+      monetisation.push(liMonetisation);
     } else if (socials.linkedin.status === "dont_have") {
       monetisation.push({
         platform: "LinkedIn",
