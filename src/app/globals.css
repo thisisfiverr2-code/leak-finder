@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0a1a30;
+  --gold: #d4a017;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Simple, accessible focus style */
+:focus-visible {
+  outline: 2px solid #d4a017;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Light / Dark theme, Dec 2026 (Daniel's edit).                       */
+/* Default is Dark, the current deep green into black premium look.    */
+/* Light is the white version, in the style of Daniel's landing page   */
+/* design: warm off white background, black headline with a green      */
+/* second line, green pill buttons, soft white cards, dashboard mockup */
+/* as in that design. The header toggle switches data-theme on <html>  */
+/* and the choice is saved in localStorage (leak-finder-theme).        */
+/*                                                                     */
+/* How it works: the site is built light-first in its Tailwind         */
+/* classes, except the homepage dark sections (marked .lf-dark).       */
+/* Dark theme: global overrides below remap the light classes to dark  */
+/* (this also covers /audit and /results, which used to stay white).   */
+/* Light theme: overrides scoped to .lf-dark turn those dark sections  */
+/* light, so the whole page reads white. The footer banner stays a     */
+/* dark green to black gradient in both themes, as in Daniel's design. */
+/* ------------------------------------------------------------------ */
+
+:root,
+html[data-theme="dark"] {
+  --t-bg: #0a0a0a;
+  --t-surface: #101f15;
+  --t-card: #152a1c;
+  --t-text: #f5f1e8;
+  --t-muted: #cfc9bd;
+  --t-muted2: #a8a29e;
+  --t-border: rgba(255, 255, 255, 0.12);
+  --t-border-strong: rgba(255, 255, 255, 0.25);
+  --t-toggle-bg: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] {
+  --t-bg: #f7f5ee;
+  --t-surface: #fdfcf7;
+  --t-card: #ffffff;
+  --t-text: #0a0a0a;
+  --t-muted: #57534e;
+  --t-muted2: #78716c;
+  --t-border: rgba(10, 10, 10, 0.12);
+  --t-border-strong: rgba(10, 10, 10, 0.25);
+  --t-toggle-bg: #ffffff;
+}
+
+html {
+  background: var(--t-bg);
+}
+
+body {
+  background: var(--t-bg);
+  color: var(--t-text);
+}
+
+/* Header theme toggle button, readable in both themes. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--t-border-strong);
+  background: var(--t-toggle-bg);
+  color: var(--t-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  border-color: #d4a017;
+}
+
+/* ------------------------------------------------------------------ */
+/* Header + hero blend as one continuous premium band.                 */
+/* Dark: the band is one deep green into black gradient, header and    */
+/* hero share it, no seam between them. Light: both are the same warm  */
+/* off white, also no seam. The header divider line is removed in      */
+/* both themes, it was the visible split.                              */
+/* ------------------------------------------------------------------ */
+
+.lf-hero-band header {
+  border-color: transparent;
+}
+
+html[data-theme="dark"] .lf-hero-band {
+  background: linear-gradient(180deg, #0a2e1d 0%, #06231a 45%, #0a0a0a 100%);
+}
+
+/* Header, one small step darker than the hero, in both themes. The
+   darkening is a fade: darker at the very top, transparent at the
+   header's bottom edge, so it still reads as one continuous band with
+   the hero and never splits into a separate block. Dark: a black fade
+   over the band, so the header top is a deeper green into black than
+   the hero gradient top. Light: a warm fade, so the header top is a
+   slightly deeper warm off white than the hero. */
+html[data-theme="dark"] .lf-hero-band header {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+html[data-theme="dark"] .lf-hero-band .lf-hero {
+  background: transparent;
+}
+
+html[data-theme="light"] .lf-hero-band header {
+  background: linear-gradient(180deg, rgba(93, 84, 55, 0.12) 0%, rgba(93, 84, 55, 0) 100%);
+}
+
+/* Audit and results headers: the same small step darker than the page
+   below them. Light: #f1eee2 against the #f7f5ee page. Dark: #0c1710
+   against the #101f15 page. */
+html[data-theme="light"] header.lf-header {
+  background-color: #f1eee2;
+}
+
+html[data-theme="dark"] header.lf-header {
+  background-color: #0c1710;
+}
+
+/* Logo: light shows the original emblem, dark shows the reworked
+   transparent variant, with only a subtle gold outline, no white disc. */
+.lf-logo-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .lf-logo-light {
+  display: none;
+}
+
+html[data-theme="dark"] .lf-logo-dark {
+  display: block;
+}
+
+html[data-theme="dark"] .lf-logo {
+  box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.35);
+}
+
+/* Dashboard mockup in Dark: a softer green border and shadow, and a
+   deepened blob, so the card sits naturally on the hero gradient. */
+html[data-theme="dark"] .lf-mockup {
+  border-color: rgba(76, 185, 122, 0.22);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme="dark"] .lf-blob {
+  background-color: #0a5c2e;
+}
+
+/* Tone down the neon mint greens in Dark to a richer emerald, so the
+   charts and bars do not clash with the deep green band. */
+html[data-theme="dark"] [fill="#22c55e"] { fill: #35a968; }
+html[data-theme="dark"] [fill="#16a34a"] { fill: #2f9e5f; }
+html[data-theme="dark"] [fill="#4ade80"] { fill: #4cb97a; }
+html[data-theme="dark"] [fill="#86efac"] { fill: #7cc79b; }
+html[data-theme="dark"] [stroke="#86efac"] { stroke: #7cc79b; }
+
+/* ---- DARK THEME: light pages and sections go dark ---- */
+
+html[data-theme="dark"] .bg-\[\#f7f5ee\] { background-color: #0a0a0a; }
+html[data-theme="dark"] .bg-\[\#fdfcf7\] { background-color: #122019; }
+html[data-theme="dark"] .bg-\[\#fdf0ec\] { background-color: rgba(245, 158, 11, 0.12); }
+html[data-theme="dark"] .bg-white { background-color: #101f15; }
+html[data-theme="dark"] .bg-slate-50 { background-color: #0d1a12; }
+html[data-theme="dark"] .bg-slate-100 { background-color: rgba(255, 255, 255, 0.07); }
+html[data-theme="dark"] .bg-slate-200 { background-color: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .bg-green-50 { background-color: rgba(14, 122, 61, 0.25); }
+html[data-theme="dark"] .bg-navy-100 { background-color: rgba(255, 255, 255, 0.08); }
+html[data-theme="dark"] .bg-amber-50 { background-color: rgba(245, 158, 11, 0.12); }
+html[data-theme="dark"] .bg-amber-100 { background-color: rgba(245, 158, 11, 0.2); }
+html[data-theme="dark"] .bg-red-50 { background-color: rgba(239, 68, 68, 0.12); }
+html[data-theme="dark"] .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.12); }
+html[data-theme="dark"] .bg-slate-900 { background-color: #f5f1e8; color: #0a0a0a; }
+html[data-theme="dark"] .fill-\[\#0a0a0a\] { fill: #f5f1e8; }
+
+html[data-theme="dark"] .text-\[\#0a0a0a\] { color: #f5f1e8; }
+html[data-theme="dark"] .text-\[\#0e7a3d\] { color: #4cb97a; }
+html[data-theme="dark"] .text-green-700 { color: #4cb97a; }
+html[data-theme="dark"] .text-slate-900 { color: #f5f1e8; }
+html[data-theme="dark"] .text-slate-800 { color: #e7e5e4; }
+html[data-theme="dark"] .text-slate-700 { color: #d6d3d1; }
+html[data-theme="dark"] .text-slate-600 { color: #cfc9bd; }
+html[data-theme="dark"] .text-slate-500 { color: #a8a29e; }
+html[data-theme="dark"] .text-slate-400 { color: #78716c; }
+html[data-theme="dark"] .text-slate-300 { color: #d6d3d1; }
+html[data-theme="dark"] .text-stone-700 { color: #d6d3d1; }
+html[data-theme="dark"] .text-stone-600 { color: #cfc9bd; }
+html[data-theme="dark"] .text-stone-500 { color: #a8a29e; }
+html[data-theme="dark"] .text-navy-900 { color: #f5f1e8; }
+html[data-theme="dark"] .text-navy-800 { color: #d1fae5; }
+html[data-theme="dark"] .text-amber-800 { color: #fcd34d; }
+html[data-theme="dark"] .text-amber-900 { color: #fde68a; }
+html[data-theme="dark"] .text-amber-700 { color: #fbbf24; }
+html[data-theme="dark"] .text-amber-600 { color: #fbbf24; }
+html[data-theme="dark"] .text-red-800 { color: #fca5a5; }
+html[data-theme="dark"] .text-red-700 { color: #fca5a5; }
+html[data-theme="dark"] .text-red-600 { color: #f87171; }
+html[data-theme="dark"] .text-emerald-600 { color: #34d399; }
+html[data-theme="dark"] .text-emerald-700 { color: #34d399; }
+html[data-theme="dark"] .text-emerald-800 { color: #6ee7b7; }
+html[data-theme="dark"] .text-gold-600 { color: #e9c15a; }
+
+html[data-theme="dark"] .border-slate-200 { border-color: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .border-slate-300 { border-color: rgba(255, 255, 255, 0.22); }
+html[data-theme="dark"] .border-stone-200 { border-color: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .border-stone-200\/70 { border-color: rgba(255, 255, 255, 0.12); }
+html[data-theme="dark"] .border-stone-400 { border-color: rgba(255, 255, 255, 0.3); }
+html[data-theme="dark"] .border-amber-200 { border-color: rgba(245, 158, 11, 0.35); }
+html[data-theme="dark"] .border-amber-300 { border-color: rgba(245, 158, 11, 0.45); }
+html[data-theme="dark"] .border-red-200 { border-color: rgba(239, 68, 68, 0.35); }
+html[data-theme="dark"] .border-\[\#0e7a3d\]\/15 { border-color: rgba(74, 222, 128, 0.25); }
+
+html[data-theme="dark"] .hover\:bg-slate-100:hover { background-color: rgba(255, 255, 255, 0.06); }
+html[data-theme="dark"] .hover\:bg-slate-200:hover { background-color: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .hover\:bg-amber-100:hover { background-color: rgba(245, 158, 11, 0.18); }
+html[data-theme="dark"] .hover\:bg-amber-50:hover { background-color: rgba(245, 158, 11, 0.12); }
+html[data-theme="dark"] .hover\:text-\[\#0e7a3d\]:hover { color: #4cb97a; }
+
+/* ---- LIGHT THEME: the homepage dark sections (.lf-dark) go light ---- */
+
+html[data-theme="light"] .lf-dark { background-image: none; background-color: #f7f5ee; }
+html[data-theme="light"] .lf-dark .bg-black\/30 { background-color: #ffffff; }
+html[data-theme="light"] .lf-dark .bg-white\/\[0\.05\] { background-color: #ffffff; }
+html[data-theme="light"] .lf-dark .bg-white\/\[0\.06\] { background-color: #ffffff; }
+html[data-theme="light"] .lf-dark .bg-white\/\[0\.03\] { background-color: #f5f5f4; }
+html[data-theme="light"] .lf-dark .bg-white\/10 { background-color: #f5f5f4; }
+html[data-theme="light"] .lf-dark .bg-white\/25 { background-color: #d6d3d1; }
+html[data-theme="light"] .lf-dark .border-white\/10 { border-color: rgba(10, 10, 10, 0.1); }
+html[data-theme="light"] .lf-dark .border-white\/20 { border-color: rgba(10, 10, 10, 0.2); }
+html[data-theme="light"] .lf-dark .border-\[\#d4a017\]\/30 { border-color: rgba(212, 160, 23, 0.5); }
+html[data-theme="light"] .lf-dark .text-\[\#f5f1e8\] { color: #0a0a0a; }
+html[data-theme="light"] .lf-dark .text-stone-200 { color: #44403c; }
+html[data-theme="light"] .lf-dark .text-stone-300 { color: #57534e; }
+html[data-theme="light"] .lf-dark .text-stone-400 { color: #78716c; }
+html[data-theme="light"] .lf-dark .text-\[\#e9c15a\] { color: #8a6100; }
+html[data-theme="light"] .lf-dark .text-\[\#d4a017\] { color: #92600a; }
+html[data-theme="light"] .lf-dark .hover\:bg-white\/15:hover { background-color: #e7e5e4; }
+html[data-theme="light"] .lf-dark .hover\:text-\[\#d4a017\]:hover { color: #92600a; }
+
+/* Leak Finder chatbot, colours follow the Light / Dark theme toggle.
+   Light (white version) is the default. When the theme toggle sets
+   data-theme="dark" or a .dark class on the root, the dark values win.
+   The component also carries light fallbacks, so the panel still
+   looks right if these variables are not set yet. */
+:root {
+  --chat-panel-bg: #fffef9;
+  --chat-panel-text: #0a0a0a;
+  --chat-panel-border: #e5e0d0;
+  --chat-bot-bg: #eef4ee;
+  --chat-bot-text: #0a0a0a;
+  --chat-user-bg: #0e7a3d;
+  --chat-user-text: #ffffff;
+  --chat-input-bg: #ffffff;
+  --chat-input-text: #0a0a0a;
+  --chat-quick-bg: #ffffff;
+  --chat-quick-text: #0a5c2e;
+  --chat-quick-border: #0e7a3d;
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"],
+.dark {
+  --chat-panel-bg: #0b1f14;
+  --chat-panel-text: #f5f1e8;
+  --chat-panel-border: rgba(255, 255, 255, 0.12);
+  --chat-bot-bg: rgba(255, 255, 255, 0.08);
+  --chat-bot-text: #f5f1e8;
+  --chat-user-bg: #0e7a3d;
+  --chat-user-text: #ffffff;
+  --chat-input-bg: rgba(255, 255, 255, 0.06);
+  --chat-input-text: #f5f1e8;
+  --chat-quick-bg: rgba(255, 255, 255, 0.06);
+  --chat-quick-text: #e9c15a;
+  --chat-quick-border: rgba(233, 193, 90, 0.5);
+}
