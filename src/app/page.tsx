@@ -80,6 +80,29 @@ function ExampleRing({ value, label, hint }: { value: number; label: string; hin
   );
 }
 
+/** Gold zigzag divider under the hero, like the preview. */
+function ZigzagDivider() {
+  const w = 1200;
+  const h = 16;
+  const step = 40;
+  let d = `M0 ${h}`;
+  for (let x = 0; x <= w; x += step) {
+    d += ` L${x} ${x % (step * 2) === 0 ? 0 : h}`;
+  }
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true" className="block h-4 w-full">
+      <path d={d} fill="none" stroke="#d4a017" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/** Thin gold gradient line between sections, like the preview. */
+function GoldDivider() {
+  return (
+    <div aria-hidden="true" className="relative h-[2px] w-full bg-gradient-to-r from-transparent via-[#d4a017]/70 to-transparent" />
+  );
+}
+
 /** Live HTML/CSS dashboard mockup from Daniel's design, not a screenshot. */
 function DashboardMockup() {
   const sidebar = [
@@ -333,14 +356,14 @@ export default function Home() {
               <span className="block text-[11px] font-semibold tracking-widest text-stone-500">{LOGO_TAGLINE}</span>
             </span>
           </Link>
-          <div className="flex items-center justify-center gap-6">
+          <div className="flex items-center justify-center">
+            <ThemeToggle />
+          </div>
+          <div className="flex items-center justify-end gap-6">
             <nav className="hidden items-center gap-6 text-sm font-medium text-stone-700 sm:flex" aria-label="Main">
               <a href="#how" className="hover:text-[#0e7a3d]">How It Works</a>
               <a href="#features" className="hover:text-[#0e7a3d]">Features</a>
             </nav>
-            <ThemeToggle />
-          </div>
-          <div className="flex items-center justify-end">
             <a href="#start-audit" className="min-h-[44px] rounded-full bg-[#0e7a3d] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0a5c2e]">
               Find My Revenue Leaks →
             </a>
@@ -373,8 +396,11 @@ export default function Home() {
       </section>
       </div>
 
+      {/* Gold zigzag edge under the hero, like the preview */}
+      <ZigzagDivider />
+
       {/* The three percentages, example, clearly labelled, kept on the page under the hero */}
-      <section className="lf-band-scores">
+      <section className="lf-band-scores lf-dots">
         <div className="mx-auto max-w-6xl px-4 pb-14">
           <p className="text-xs font-semibold uppercase tracking-widest text-stone-500">
             Example, what a typical executive coach sees
@@ -392,27 +418,29 @@ export default function Home() {
 
       {/* Luxury section, deep green flowing into black, the audit form lives here.
           Decorative shapes behind the form, so the band never reads empty. */}
-      <section id="start-audit" className="lf-dark lf-band-form relative scroll-mt-4 overflow-hidden">
+      <section id="start-audit" className="lf-dark lf-band-form lf-form-edge relative scroll-mt-4 overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#0e7a3d]/25 blur-3xl" />
-          <div className="absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-[#d4a017]/20 blur-3xl" />
-          <div className="absolute right-[6%] top-12 h-48 w-48 rounded-full border border-[#d4a017]/30" />
-          <div className="absolute bottom-16 left-[5%] h-24 w-24 rounded-full border border-[#0e7a3d]/30" />
+          <div className="absolute -left-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(14,122,61,0.5),rgba(212,160,23,0.28)_55%,transparent_70%)] blur-2xl" />
+          <div className="absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-[#d4a017]/25 blur-3xl" />
+          <div className="absolute -right-10 bottom-24 h-72 w-72 rounded-full bg-[#0e7a3d]/20 blur-3xl" />
+          <div className="absolute right-[5%] top-10 h-56 w-56 rounded-full border-2 border-[#d4a017]/40" />
+          <div className="absolute bottom-16 left-[4%] h-28 w-28 rounded-full border border-[#0e7a3d]/40" />
           <div
-            className="absolute left-[10%] top-1/3 h-44 w-44 opacity-70"
+            className="absolute left-[8%] top-1/3 h-44 w-44 opacity-70"
             style={{
               backgroundImage: "radial-gradient(rgba(14,122,61,0.28) 1.5px, transparent 1.5px)",
               backgroundSize: "22px 22px",
             }}
           />
           <div
-            className="absolute bottom-10 right-[16%] h-28 w-28 opacity-60"
+            className="absolute bottom-10 right-[14%] h-28 w-28 opacity-60"
             style={{
               backgroundImage: "radial-gradient(rgba(212,160,23,0.35) 1.5px, transparent 1.5px)",
               backgroundSize: "18px 18px",
             }}
           />
         </div>
+        <GoldDivider />
         <div className="relative mx-auto max-w-3xl px-4 py-20 text-center sm:py-24">
           <span className="mx-auto block h-px w-16 bg-[#d4a017]" aria-hidden="true" />
           <p className="mt-8 font-serif text-3xl leading-snug text-[#f5f1e8] sm:text-4xl">
@@ -424,8 +452,15 @@ export default function Home() {
           </p>
           <span className="mx-auto mt-8 block h-px w-16 bg-[#d4a017]" aria-hidden="true" />
 
-          {/* The audit form, a clean light card on the dark band, visible by default */}
-          <div className="mx-auto mt-10 max-w-xl rounded-3xl bg-[#fdfcf7] p-6 text-left shadow-2xl sm:p-8">
+          {/* The audit form, a clean light card on the dark band, visible by default.
+              Framed like the preview: dashed gold outline, diamond accents, gold top strip. */}
+          <div className="relative mx-auto mt-10 max-w-xl rounded-3xl bg-[#fdfcf7] p-6 text-left shadow-2xl sm:p-8">
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-3 rounded-[2rem] border border-dashed border-[#d4a017]/60 sm:-inset-4" />
+            <span aria-hidden="true" className="absolute -left-3 -top-3 h-4 w-4 rotate-45 bg-[#d4a017]" />
+            <span aria-hidden="true" className="absolute -right-3 -top-3 h-4 w-4 rotate-45 bg-[#d4a017]" />
+            <span aria-hidden="true" className="absolute -bottom-3 -left-3 h-4 w-4 rotate-45 bg-[#0e7a3d]" />
+            <span aria-hidden="true" className="absolute -bottom-3 -right-3 h-4 w-4 rotate-45 bg-[#0e7a3d]" />
+            <div aria-hidden="true" className="absolute left-10 right-10 top-0 h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#d4a017] via-[#e9c15a] to-[#0e7a3d]" />
             <p className="text-xs font-semibold uppercase tracking-widest text-[#0e7a3d]">Start your free audit</p>
             <h2 className="mt-2 text-2xl font-bold text-[#0a0a0a]">Your name and website</h2>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
@@ -491,6 +526,7 @@ export default function Home() {
 
       {/* How it works */}
       <section id="how" className="lf-dark lf-band-how">
+        <GoldDivider />
         <div className="mx-auto max-w-6xl px-4 py-14">
           <h2 className="text-2xl font-bold text-[#f5f1e8]">How it works</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -511,6 +547,7 @@ export default function Home() {
 
       {/* What you get */}
       <section id="features" className="lf-dark lf-band-features scroll-mt-4">
+        <GoldDivider />
         <div className="mx-auto max-w-6xl px-4 py-14">
           <h2 className="text-2xl font-bold text-[#f5f1e8]">What your report shows you</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -541,8 +578,10 @@ export default function Home() {
       </section>
 
       {/* Reviews, Daniel's 6 real client reviews, fast slider */}
-      <section className="lf-dark lf-band-reviews">
-        <div className="mx-auto max-w-6xl px-4 py-14">
+      <section className="lf-dark lf-band-reviews relative overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-[#d4a017]/15 blur-3xl" />
+        <GoldDivider />
+        <div className="relative mx-auto max-w-6xl px-4 py-14">
           <h2 className="text-2xl font-bold text-[#f5f1e8]">What coaches say</h2>
           <p className="mt-2 text-sm text-stone-300">
             Real reviews from coaches who have run Leak Finder.

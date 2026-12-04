@@ -289,6 +289,23 @@ html[data-theme="light"] .lf-dark.lf-band-how { background-color: #f7f5ee; }
 html[data-theme="light"] .lf-dark.lf-band-features { background-color: #ece9db; }
 html[data-theme="light"] .lf-dark.lf-band-reviews { background-color: #e6efe7; }
 
+/* Dot pattern for the scores band, like the preview. */
+.lf-dots {
+  background-image: radial-gradient(rgba(14, 122, 61, 0.22) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+html[data-theme="dark"] .lf-dots {
+  background-image: radial-gradient(rgba(76, 185, 122, 0.28) 1.5px, transparent 1.5px);
+}
+
+/* Gold top edge and green bottom edge on the form section, like the preview. */
+.lf-form-edge {
+  box-shadow:
+    inset 0 2px 0 rgba(212, 160, 23, 0.45),
+    inset 0 -2px 0 rgba(14, 122, 61, 0.45);
+}
+
 /* Leak Finder chatbot, colours follow the Light / Dark theme toggle.
    Light (white version) is the default. When the theme toggle sets
    data-theme="dark" or a .dark class on the root, the dark values win.
