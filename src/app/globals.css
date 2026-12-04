@@ -144,23 +144,8 @@ html[data-theme="dark"] header.lf-header {
   background-color: #0c1710;
 }
 
-/* Logo: light shows the original emblem, dark shows the reworked
-   transparent variant, with only a subtle gold outline, no white disc. */
-.lf-logo-dark {
-  display: none;
-}
-
-html[data-theme="dark"] .lf-logo-light {
-  display: none;
-}
-
-html[data-theme="dark"] .lf-logo-dark {
-  display: block;
-}
-
-html[data-theme="dark"] .lf-logo {
-  box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.35);
-}
+/* Logo: Daniel's original emblem, shown whole in a white disc, in both
+   themes (see components/Logo.tsx). No dark variant is used. */
 
 /* Dashboard mockup in Dark: a softer green border and shadow, and a
    deepened blob, so the card sits naturally on the hero gradient. */
@@ -264,46 +249,859 @@ html[data-theme="light"] .lf-dark .hover\:bg-white\/15:hover { background-color:
 html[data-theme="light"] .lf-dark .hover\:text-\[\#d4a017\]:hover { color: #92600a; }
 
 /* ------------------------------------------------------------------ */
-/* Section bands, Dec 2026 (Daniel's edit): each homepage section     */
-/* gets its own background tone, so scrolling into a new section is    */
-/* visible as a new section, in both themes. The form section also     */
-/* carries decorative shapes (see page.tsx), so it never reads empty.  */
+/* Preview-exact homepage, Dec 2026 (Daniel's edit): the live site    */
+/* now uses the exact graphic and content style of the preview file   */
+/* Daniel sent (Leak_Finder_Preview.html). The palette, fonts,         */
+/* dividers, section backgrounds, wizard shell and cards below are    */
+/* copied from that file, not approximated. --lf-* variables are the   */
+/* preview's own palette, so they never clash with the older --t-*     */
+/* theme variables above.                                              */
 /* ------------------------------------------------------------------ */
 
-.lf-band-scores { background-color: #ece9db; }
-.lf-band-form { background-color: #e6efe7; }
-.lf-band-how { background-color: #f7f5ee; }
-.lf-band-features { background-color: #ece9db; }
-.lf-band-reviews { background-color: #e6efe7; }
-
-html[data-theme="dark"] .lf-band-scores { background-color: #10231a; }
-html[data-theme="dark"] .lf-band-form { background-color: #062e1a; }
-html[data-theme="dark"] .lf-band-how { background-color: #0a0a0a; }
-html[data-theme="dark"] .lf-band-features { background-color: #0b1f14; }
-html[data-theme="dark"] .lf-band-reviews { background-color: #06231a; }
-
-/* In Light, .lf-dark sections are all forced to #f7f5ee above; these
-   more specific rules win, so each band keeps its own tone. */
-html[data-theme="light"] .lf-dark.lf-band-form { background-color: #e6efe7; }
-html[data-theme="light"] .lf-dark.lf-band-how { background-color: #f7f5ee; }
-html[data-theme="light"] .lf-dark.lf-band-features { background-color: #ece9db; }
-html[data-theme="light"] .lf-dark.lf-band-reviews { background-color: #e6efe7; }
-
-/* Dot pattern for the scores band, like the preview. */
-.lf-dots {
-  background-image: radial-gradient(rgba(14, 122, 61, 0.22) 1.5px, transparent 1.5px);
-  background-size: 22px 22px;
+:root {
+  --lf-bg: #f7f5ee;
+  --lf-bg-soft: #efece0;
+  --lf-surface: #fffef9;
+  --lf-surface-2: #f1eee0;
+  --lf-ink: #0b0f0c;
+  --lf-ink-2: #3d4740;
+  --lf-ink-3: #5f6d62;
+  --lf-line: #ddd8c4;
+  --lf-green: #0e7c3f;
+  --lf-green-deep: #095c2d;
+  --lf-green-bright: #17a657;
+  --lf-green-tint: #e3f2e7;
+  --lf-gold: #b8860b;
+  --lf-gold-bright: #d9a514;
+  --lf-gold-tint: #faf1d7;
+  --lf-on-green: #ffffff;
+  --lf-radius: 14px;
+  --lf-shadow: 0 18px 40px rgba(9, 60, 35, 0.1);
 }
 
-html[data-theme="dark"] .lf-dots {
-  background-image: radial-gradient(rgba(76, 185, 122, 0.28) 1.5px, transparent 1.5px);
+html[data-theme="dark"] {
+  --lf-bg: #061a10;
+  --lf-bg-soft: #081f13;
+  --lf-surface: #0f2a1b;
+  --lf-surface-2: #143620;
+  --lf-ink: #f4f1e4;
+  --lf-ink-2: #d8d4c4;
+  --lf-ink-3: #a9b5a4;
+  --lf-line: #2a4634;
+  --lf-green: #35a968;
+  --lf-green-deep: #2b8f57;
+  --lf-green-bright: #4cb97a;
+  --lf-green-tint: rgba(53, 169, 104, 0.16);
+  --lf-gold: #e0b45a;
+  --lf-gold-bright: #e8c95e;
+  --lf-gold-tint: rgba(217, 165, 20, 0.16);
+  --lf-on-green: #04160e;
+  --lf-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
 }
 
-/* Gold top edge and green bottom edge on the form section, like the preview. */
-.lf-form-edge {
+/* Preview typography: Archivo for body and headings, Playfair Display
+   for the luxury heading, step numbers and review quotes. */
+body {
+  font-family: "Archivo", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Archivo", system-ui, sans-serif;
+}
+
+/* Homepage sections: 72px padding, and the 5px straight gradient bar
+   at the top of every section, exactly like the preview. Only direct
+   child sections of the homepage get the bar, so the wizard's own
+   step sections inside the luxury section do not. */
+.lf-home > section {
+  padding: 72px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.lf-home > section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  z-index: 3;
+  background: linear-gradient(90deg, var(--lf-green) 0%, var(--lf-gold-bright) 52%, var(--lf-green) 100%);
+  opacity: 0.9;
+}
+
+.lf-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Hero: border-bottom plus the 22px zigzag clip-path band at its
+   bottom edge, exactly like the preview. The hero sits inside the
+   gradient band, so its background stays transparent in Dark. */
+.lf-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--lf-line);
+}
+
+html[data-theme="dark"] .lf-hero {
+  border-bottom: 1px solid rgba(232, 201, 94, 0.12);
+}
+
+.lf-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 22px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--lf-green), var(--lf-gold-bright), var(--lf-green));
+  clip-path: polygon(0 58%, 6% 30%, 14% 58%, 24% 22%, 36% 58%, 48% 30%, 60% 58%, 72% 22%, 84% 58%, 92% 30%, 100% 58%, 100% 100%, 0 100%);
+  opacity: 0.85;
+}
+
+/* Section headings, like the preview. */
+.sec-head {
+  max-width: 720px;
+}
+
+.sec-head h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+}
+
+.sec-head p {
+  margin-top: 12px;
+  color: var(--lf-ink-2);
+  font-size: 18px;
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lf-green);
+  margin-bottom: 12px;
+}
+
+/* Scores: dot grid over a soft gradient, a large ring peeking in
+   from the right edge, exactly like the preview. */
+#scores {
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--lf-green) 16%, transparent) 1.6px, transparent 0) 0 0 / 26px 26px,
+    linear-gradient(180deg, var(--lf-surface) 0%, var(--lf-green-tint) 130%);
+  border-bottom: 1px solid var(--lf-line);
+}
+
+html[data-theme="dark"] #scores {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(232, 201, 94, 0.14) 1.6px, transparent 0) 0 0 / 26px 26px,
+    linear-gradient(180deg, #0d2f1c 0%, #071c10 100%);
+}
+
+#scores::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 340px;
+  height: 340px;
+  border: 44px solid color-mix(in srgb, var(--lf-green) 9%, transparent);
+  border-radius: 50%;
+  right: -110px;
+  top: 46px;
+  pointer-events: none;
+}
+
+#scores .lf-wrap,
+#reviews .lf-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.scores-rings {
+  margin-top: 38px;
+}
+
+.hero-scores-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lf-ink-3);
+  margin-bottom: 14px;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 820px) {
+  .score-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.score-card {
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius);
+  padding: 22px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.score-card h3 {
+  font-size: 19px;
+  color: var(--lf-ink);
+}
+
+.score-card p {
+  font-size: 14.5px;
+  color: var(--lf-ink-2);
+  margin-top: 5px;
+}
+
+.score-explain {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 36px;
+}
+
+@media (max-width: 820px) {
+  .score-explain {
+    grid-template-columns: 1fr;
+  }
+}
+
+.explain-card {
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius);
+  padding: 24px;
+  box-shadow: var(--lf-shadow);
+}
+
+.explain-card .num {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--lf-green);
+}
+
+.explain-card .num small {
+  font-size: 20px;
+  color: var(--lf-ink-3);
+}
+
+.explain-card h3 {
+  font-size: 20px;
+  margin-top: 6px;
+}
+
+.explain-card p {
+  color: var(--lf-ink-2);
+  margin-top: 8px;
+  font-size: 15.5px;
+}
+
+.explain-card ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.explain-card li {
+  padding: 7px 0 7px 24px;
+  position: relative;
+  color: var(--lf-ink-2);
+  font-size: 15px;
+  border-top: 1px dashed var(--lf-line);
+}
+
+.explain-card li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 15px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lf-gold-bright);
+}
+
+/* Luxury section (How it works + the audit wizard), exactly like the
+   preview: gold glow top right, green glow bottom left, dot grid,
+   soft gradient, and a gold top / green bottom inset edge. */
+.luxury {
+  background:
+    radial-gradient(620px 340px at 88% 6%, rgba(217, 165, 20, 0.2), transparent 62%),
+    radial-gradient(560px 380px at 6% 88%, rgba(14, 124, 63, 0.16), transparent 62%),
+    radial-gradient(circle at 1px 1px, rgba(14, 124, 63, 0.13) 1.5px, transparent 0) 0 0 / 28px 28px,
+    linear-gradient(180deg, #fffef9 0%, #f3f0e2 55%, #e9e2c8 100%);
+  color: var(--lf-ink);
+  border-top: 0;
+  border-bottom: 0;
+  isolation: isolate;
   box-shadow:
-    inset 0 2px 0 rgba(212, 160, 23, 0.45),
-    inset 0 -2px 0 rgba(14, 122, 61, 0.45);
+    inset 0 5px 0 var(--lf-gold-bright),
+    inset 0 -5px 0 color-mix(in srgb, var(--lf-green) 55%, transparent);
+}
+
+html[data-theme="dark"] .luxury {
+  --lf-bg: #081c11;
+  --lf-bg-soft: #0c2716;
+  --lf-surface: #0f2e1d;
+  --lf-surface-2: #143620;
+  --lf-ink: #f4f1e4;
+  --lf-ink-2: #d8d4c4;
+  --lf-ink-3: #a9b5a4;
+  --lf-line: rgba(232, 201, 94, 0.28);
+  --lf-green: #35a968;
+  --lf-green-deep: #2b8f57;
+  --lf-green-bright: #4cb97a;
+  --lf-green-tint: rgba(53, 169, 104, 0.16);
+  --lf-gold: #e0b45a;
+  --lf-gold-bright: #e8c95e;
+  --lf-gold-tint: rgba(217, 165, 20, 0.16);
+  --lf-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  background:
+    radial-gradient(620px 340px at 88% 6%, rgba(232, 201, 94, 0.14), transparent 62%),
+    radial-gradient(560px 380px at 6% 88%, rgba(53, 169, 104, 0.2), transparent 62%),
+    radial-gradient(circle at 1px 1px, rgba(232, 201, 94, 0.12) 1.5px, transparent 0) 0 0 / 28px 28px,
+    linear-gradient(180deg, #0a2e1d 0%, #072417 45%, #030d08 100%);
+  color: #f4f1e4;
+}
+
+.lf-home > section.luxury {
+  padding: 104px 0;
+}
+
+.luxury-in {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.luxury .gold-rule {
+  width: 72px;
+  height: 1px;
+  background: var(--lf-gold-bright);
+  margin: 0 auto 30px;
+  border: 0;
+}
+
+.luxury .lux-kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lf-gold);
+}
+
+html[data-theme="dark"] .luxury .lux-kicker {
+  color: var(--lf-gold-bright);
+}
+
+.luxury h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(32px, 4.6vw, 46px);
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin-top: 16px;
+  color: var(--lf-ink);
+}
+
+.luxury .lux-lede {
+  margin: 20px auto 0;
+  max-width: 56ch;
+  font-size: 18px;
+  color: var(--lf-ink-2);
+}
+
+/* Wizard shell: the framed panel the audit lives in, exactly like
+   the preview. Dashed gold inner frame, one gold diamond at the top
+   right corner, gold top edge on the step card. */
+.wizard-shell {
+  max-width: 780px;
+  margin: 36px auto 0;
+  position: relative;
+  background: color-mix(in srgb, var(--lf-surface) 58%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lf-gold) 38%, transparent);
+  border-radius: 28px;
+  padding: 26px;
+  box-shadow: 0 24px 60px rgba(9, 60, 35, 0.12);
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .wizard-shell {
+    padding: 14px;
+    border-radius: 22px;
+  }
+}
+
+.wizard-shell::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed color-mix(in srgb, var(--lf-gold) 42%, transparent);
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wizard-shell::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  right: 28px;
+  top: -9px;
+  z-index: 2;
+  background: var(--lf-gold-bright);
+  transform: rotate(45deg);
+  border-radius: 3px;
+  box-shadow:
+    -42px 0 0 -6px var(--lf-green),
+    0 0 0 6px color-mix(in srgb, var(--lf-gold-bright) 18%, transparent);
+}
+
+.wizard-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .wizard-shell {
+  background: rgba(244, 241, 228, 0.06);
+  border-color: rgba(232, 201, 94, 0.38);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--lf-ink-3);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--lf-surface-2);
+  border-radius: 99px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lf-green), var(--lf-gold-bright));
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.35s ease;
+}
+
+.channel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.cdot {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--lf-ink-3);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+}
+
+.cdot.done {
+  color: var(--lf-green-deep);
+  background: var(--lf-green-tint);
+}
+
+html[data-theme="dark"] .cdot.done {
+  color: var(--lf-green-bright);
+}
+
+/* One wizard step: a card with a gold top edge, exactly like the
+   preview's step card. The live step sections keep their own padding
+   and light card background, so the audit flow and readability stay
+   exactly as tested; only the frame comes from the preview. */
+.lf-step-card {
+  border: 1px solid var(--lf-line);
+  border-top: 5px solid var(--lf-gold-bright);
+  box-shadow: var(--lf-shadow);
+}
+
+.lux-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 64px;
+  text-align: left;
+}
+
+@media (max-width: 820px) {
+  .lux-steps {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.lux-step {
+  background: color-mix(in srgb, var(--lf-surface) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lf-gold) 32%, transparent);
+  border-top: 4px solid var(--lf-gold-bright);
+  border-radius: 14px;
+  padding: 22px 20px 20px;
+}
+
+.lux-step .lux-num {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 30px;
+  color: var(--lf-gold);
+  line-height: 1;
+}
+
+.lux-step h3 {
+  font-size: 19px;
+  margin-top: 12px;
+  color: var(--lf-ink);
+}
+
+.lux-step p {
+  margin-top: 8px;
+  font-size: 15.5px;
+  color: var(--lf-ink-2);
+}
+
+/* Leak map: deep green band with a diagonal texture, unmistakably a
+   new section, exactly like the preview. */
+.funnel-sec {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 18px),
+    linear-gradient(180deg, #0e4d29 0%, #08331a 58%, #041a0e 100%);
+  color: #f4f1e4;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.funnel-sec .sec-head h2 {
+  color: #fff;
+}
+
+.funnel-sec .sec-head p {
+  color: #cfe3d4;
+}
+
+.funnel-sec .kicker {
+  color: var(--lf-gold-bright);
+}
+
+.funnel-sec::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 36px solid rgba(232, 201, 94, 0.1);
+  left: -90px;
+  bottom: -90px;
+  pointer-events: none;
+}
+
+.funnel-sec .lf-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.funnel {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: 36px;
+}
+
+@media (max-width: 900px) {
+  .funnel {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .funnel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.fstage {
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line);
+  border-top: 4px solid var(--lf-green);
+  border-radius: 10px;
+  padding: 16px 14px;
+}
+
+.fstage:nth-child(3) {
+  border-top-color: var(--lf-gold-bright);
+}
+
+.fstage:nth-child(5) {
+  border-top-color: var(--lf-gold-bright);
+}
+
+.fstage .st {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lf-ink-3);
+}
+
+.fstage h3 {
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.fstage p {
+  font-size: 13.5px;
+  color: var(--lf-ink-2);
+  margin-top: 6px;
+}
+
+/* Reviews: warm tinted band with a gold glow top right and a green
+   glow bottom left, exactly like the preview. */
+#reviews {
+  background:
+    radial-gradient(560px 260px at 92% 0%, color-mix(in srgb, var(--lf-gold-bright) 16%, transparent), transparent 65%),
+    radial-gradient(480px 240px at 4% 100%, color-mix(in srgb, var(--lf-green) 12%, transparent), transparent 65%),
+    var(--lf-gold-tint);
+}
+
+html[data-theme="dark"] #reviews {
+  background:
+    radial-gradient(560px 260px at 92% 0%, rgba(232, 201, 94, 0.1), transparent 65%),
+    linear-gradient(180deg, #0b2415, #05160c);
+}
+
+.review-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-line);
+  border-radius: var(--lf-radius);
+  box-shadow: var(--lf-shadow);
+  padding: 38px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  .review-card {
+    padding: 28px 22px;
+  }
+}
+
+.review-card blockquote {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(19px, 2.6vw, 23px);
+  line-height: 1.5;
+  color: var(--lf-ink);
+}
+
+.review-who {
+  margin-top: 22px;
+}
+
+.review-who strong {
+  display: block;
+  font-size: 16px;
+  color: var(--lf-ink);
+}
+
+.review-who span {
+  font-size: 14px;
+  color: var(--lf-green);
+  font-weight: 600;
+}
+
+.rev-slider {
+  max-width: 760px;
+  margin: 36px auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+.rev-viewport {
+  overflow: hidden;
+  border-radius: var(--lf-radius);
+}
+
+.rev-track {
+  display: flex;
+  transition: transform 0.45s ease;
+}
+
+.rev-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.rev-arrow {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1.5px solid var(--lf-line);
+  background: var(--lf-surface);
+  color: var(--lf-ink);
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.rev-arrow:hover {
+  border-color: var(--lf-green);
+  color: var(--lf-green);
+}
+
+.rev-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.rev-dot {
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.rev-dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--lf-line);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.rev-dot.active::after {
+  width: 26px;
+  background: var(--lf-gold-bright);
+}
+
+/* Closing CTA banner, exactly like the preview. */
+.lf-home > section.cta-sec {
+  padding: 56px 0 76px;
+  background: var(--lf-bg-soft);
+}
+
+html[data-theme="dark"] .lf-home > section.cta-sec {
+  background: #020805;
+}
+
+.cta-banner {
+  background: linear-gradient(118deg, #0e4d29 0%, #062315 45%, #020805 100%);
+  border-radius: 24px;
+  color: #f4f1e4;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+html[data-theme="dark"] .cta-banner {
+  border: 1px solid rgba(232, 201, 94, 0.4);
+  background: linear-gradient(118deg, #0a3a1f 0%, #04160e 55%, #000000 100%);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+
+.cta-banner h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: #ffffff;
+  max-width: 20ch;
+}
+
+.cta-banner p {
+  margin-top: 12px;
+  color: #cfe3d4;
+  font-size: 18px;
+  max-width: 46ch;
+}
+
+.cta-banner .cta-chart {
+  flex: none;
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 34px 24px;
+  }
+
+  .cta-banner .cta-chart {
+    margin-left: 0;
+  }
+}
+
+/* Footer, exactly like the preview: one line, name left, site right. */
+.lf-footer {
+  border-top: 1px solid var(--lf-line);
+  padding: 28px 0 40px;
+  color: var(--lf-ink-3);
+  font-size: 14px;
+}
+
+.lf-footer .lf-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
 }
 
 /* Leak Finder chatbot, colours follow the Light / Dark theme toggle.

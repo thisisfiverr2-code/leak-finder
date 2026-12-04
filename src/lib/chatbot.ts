@@ -44,7 +44,7 @@ function contactActions(): ChatAction[] {
 }
 
 function auditActions(): ChatAction[] {
-  return [{ label: "Start my audit", href: "#start-audit" }];
+  return [{ label: "Start my audit", href: "#how" }];
 }
 
 export function getChatReply(rawMessage: string): ChatReply {

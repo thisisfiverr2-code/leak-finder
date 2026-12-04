@@ -37,7 +37,7 @@ type Message = {
 function goToAudit() {
   if (typeof window === "undefined") return;
   if (window.location.pathname === "/") {
-    document.getElementById("start-audit")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("how")?.scrollIntoView({ behavior: "smooth" });
   } else {
     window.location.href = "/audit";
   }
@@ -170,7 +170,7 @@ export default function ChatBot() {
                           href={a.href}
                           {...(a.external ? { target: "_blank", rel: "noopener" } : {})}
                           onClick={() => {
-                            if (a.href === "#start-audit") {
+                            if (a.href === "#how") {
                               setOpen(false);
                               setTimeout(goToAudit, 200);
                             }
